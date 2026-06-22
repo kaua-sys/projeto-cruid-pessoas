@@ -1,3 +1,5 @@
+//Importando o arquivo
+import { calcDesconto } from "./scipts_calculos.js"
 //Pegando elementos do Dom
 const formPessoa = document.querySelector('#form-pessoa')
 const divLista = document.querySelector('#div-lista-pessoa')
@@ -17,8 +19,8 @@ formPessoa.addEventListener('submit', (evt) => {
    //Criar um objeto literal
    const pessoa = {
     nome: dadosFormPessoa.get ('nome'),
-    idade: dadosFormPessoa.get ('idade'),
-    renda: dadosFormPessoa.get ('renda')
+    idade: Number(dadosFormPessoa.get ('idade')),
+    renda: Number(dadosFormPessoa.get ('renda'))
    } 
 
    //Chamando a função addPessoa e passando o objeto literal pessoa
@@ -43,6 +45,6 @@ const listPessoas  = () => {
     divLista.innerHTML = ''
     //Percorrer o array pessoas com o foreach
     pessoas.forEach((elem,i) => {
-        divLista.innerHTML += `${i + 1} - ${elem.nome} - ${elem.idade} - ${parseFloat(elem.renda).toFixed(2).replace('.',',')} <br>`
+        divLista.innerHTML += `${i + 1} - Nome: ${elem.nome} - Idade: ${elem.idade} - Renda: ${parseFloat(elem.renda).toFixed(2).replace('.',',')} - Com desconto de ${calcDesconto(elem)} <br>`
     })
 }
