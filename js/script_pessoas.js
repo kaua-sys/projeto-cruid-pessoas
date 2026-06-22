@@ -1,6 +1,8 @@
+//Importando o arquivo
+import { calcDesconto } from "./scipts_calculos.js"
 //Pegando elementos do Dom
-const formPessoa = document.querySelector('#div-form-pessoa')
-const divLista = document.querySelector('#div-list-pessoa')
+const formPessoa = document.querySelector('#form-pessoa')
+const divLista = document.querySelector('#div-lista-pessoa')
 
 //Criando o Array pessoas
 const pessoas = []
@@ -16,11 +18,32 @@ formPessoa.addEventListener('submit', (evt) => {
    //Criar um objeto literal
    const pessoa = {
     nome: dadosFormPessoa.get ('nome'),
-    idade: dadosFormPessoa.get ('idade'),
-    renda: dadosFormPessoa.get ('renda')
+    idade: Number(dadosFormPessoa.get ('idade')),
+    renda: Number(dadosFormPessoa.get ('renda'))
    } 
 
+   //Chamando a função addPessoa e passando o objeto literal pessoa
+   addPessoa(pessoa)
+
+   //Limpar o Formulário
+   formPessoa.reset()
 
 })
+//Criando a função adicionar pessoa
+const addPessoa = (objPessoa) => {
+    //Adicionando o objeto literal no arrtay pessoas
+    pessoas.push(objPessoa)
 
-//
+    //Após adcionar o objeto literal no array chama a função lisPessoas
+    listPessoas()
+}
+
+//Função para listar pessoas do array
+const listPessoas  = () => {
+    //Limpando a div lista
+    divLista.innerHTML = ''
+    //Percorrer o array pessoas com o foreach
+    pessoas.forEach((elem,i) => {
+        divLista.innerHTML += `${i + 1} - Nome: ${elem.nome} - Idade: ${elem.idade} - Renda: ${parseFloat(elem.renda).toFixed(2).replace('.',',')} - Com desconto de ${calcDesconto(elem)} <br>`
+    })
+}
