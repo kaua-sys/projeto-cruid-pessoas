@@ -1,8 +1,8 @@
 //Criando a função para calcular os descontos
 const calcDesconto = (objPessoa) => {
-  let resulCalc = ''
+  let resulCalc = 0
 
-  if((objPessoa.idade > 18 || objPessoa.renda >= 1700)) {
+  if((objPessoa.idade < 18 || objPessoa.renda <= 1700)) {
     resulCalc = 'Isento de desconto'
   } else if (objPessoa.renda <= 5000) {
     resulCalc = objPessoa.renda * 0.05
