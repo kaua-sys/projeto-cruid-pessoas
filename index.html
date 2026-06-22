@@ -1,24 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pessoa - Cruid</title>
+    <title>Pessoa - Crud</title>
+
+    <link rel="stylesheet" href="css/style_pessoas.css">
+    <script src="js/script_pessoas.js" defer></script>
+
 </head>
 <body>
     <div id="geral">
         <h3>Cadastro Aluno</h3>
-
-        <div id="div-form-pessoa">
-            <form id= "form-pessoa">
-                <label for="nome">Nome</label>
-                <input type="text" name = "nome" id="nome">
-
-                <label for=""></label>
-            </form>
+        
+        <div id="div-regras">
+            <p>Pessoas menor de Idade ou renda Menor ou Igual a R$ 1700,00 - Isentas de desconto</p>
+            <p>De R$1701,00 Até 5000,00 - Desconto de 5%</p>
+            <p>De R$8001,00 Até 1200,00 - Desconto de 10%</p>
+            <p>Acime de 1200,00 - Descontode 20%</p>
         </div>
 
-    </div>
+        <div id ="div-form-pessoa">
+          <form id="form-pessoa">
+             <label for="nome">Nome</label>
+             <input type="text" name="nome" id="nome">
+
+             <label for="idade">Idade</label>
+             <input type="text" name="idade" id="idade">
+
+             <label for="renda">Renda</label>
+             <input type="text" name="renda" id="renda">
+
+             <button type="submit" id="btn-add">Adicionar</button>
+             <button type="reset" id="btn-limpar">Limpar</button>
+          </form>
+        </div>
     
+     <div id="div-lista-pessoa">
+
+     </div>
+    </div>
 </body>
 </html>
