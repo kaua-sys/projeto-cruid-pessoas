@@ -13,6 +13,8 @@ const calcDesconto = (objPessoa) => {
   } else {
     resulCalc = objPessoa.renda * 0.20
   }
-  
+
   return resulCalc
 }
+
+export {calcDesconto}
